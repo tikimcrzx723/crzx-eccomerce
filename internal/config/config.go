@@ -1,0 +1,122 @@
+package config
+
+import (
+	"os"
+	"strconv"
+	"time"
+)
+
+type Config struct {
+	Server   ServerConfig
+	Database DatabaseConfig
+	JWT      JWTConfig
+	AWS      AWSConfig
+	Upload   UploadConfig
+}
+
+type ServerConfig struct {
+	Port    string
+	GinMode string
+}
+
+type DatabaseConfig struct {
+	Host     string
+	Port     string
+	User     string
+	Password string
+	Name     string
+	SSLMode  string
+}
+
+type JWTConfig struct {
+	Secret              string
+	ExpiresIn           time.Duration
+	RefreshTokenExpires time.Duration
+}
+
+type AWSConfig struct {
+	Region          string
+	AccessKeyID     string
+	SecretAccessKey string
+	S3Bucket        string
+	S3Endpoint      string
+}
+
+type UploadConfig struct {
+	Path        string
+	MaxFileSize int64
+}
+
+func Load() (*Config, error) {
+	jwtExpiresIn, _ := time.ParseDuration(getString("JWT_EXPIRES_IN", "24h"))
+	refreshTokenExpires, _ := time.ParseDuration(getString("REFRESH_TOKEN_EXPIRES_IN", "720h"))
+	maxUploadSize := getInt("MAX_UPLOAD_SIZE", 10_485_760)
+
+	return &Config{
+		Server: ServerConfig{
+			Port:    getString("DB_PORT", "8080"),
+			GinMode: getString("GIN_MODE", "debug"),
+		},
+		Database: DatabaseConfig{
+			Host:     getString("DB_HOST", "localhost"),
+			Port:     getString("DB_PORT", "5432"),
+			User:     getString("DB_USER", "postgres"),
+			Password: getString("DB_PASSWORD", "postgres"),
+			Name:     getString("DB_NAME", "crzx_ecommerce"),
+			SSLMode:  getString("DB_SSLMODE", "disable"),
+		},
+		JWT: JWTConfig{
+			Secret:              getString("JWT_SECRET", "tour-secret-key"),
+			ExpiresIn:           jwtExpiresIn,
+			RefreshTokenExpires: refreshTokenExpires,
+		},
+		AWS: AWSConfig{
+			Region:          getString("AWS_REGION", "us-east-1"),
+			AccessKeyID:     getString("AWS_ACCESS_KEY_ID", ""),
+			SecretAccessKey: getString("AWS_SECRET_ACCESS_KEY", ""),
+			S3Bucket:        getString("AWS_S3_BUCKET", ""),
+			S3Endpoint:      getString("AWS_S3_ENDPOINT", ""),
+		},
+		Upload: UploadConfig{
+			Path:        getString("UPLOAD_PATH", "./uploads"),
+			MaxFileSize: maxUploadSize,
+		},
+	}, nil
+}
+
+func getString(key, fallback string) string {
+	val, ok := os.LookupEnv(key)
+	if !ok {
+		return fallback
+	}
+
+	return val
+}
+
+func getInt(key string, fallback int64) int64 {
+	val, ok := os.LookupEnv(key)
+	if !ok {
+		return fallback
+	}
+
+	valAsInt, err := strconv.ParseInt(val, 10, 64)
+	if err != nil {
+		return fallback
+	}
+
+	return valAsInt
+}
+
+func getBool(key string, fallback bool) bool {
+	val, ok := os.LookupEnv(key)
+	if !ok {
+		return fallback
+	}
+
+	boolVar, err := strconv.ParseBool(val)
+	if err != nil {
+		return fallback
+	}
+
+	return boolVar
+}
