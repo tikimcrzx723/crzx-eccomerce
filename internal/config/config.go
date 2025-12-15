@@ -48,43 +48,43 @@ type UploadConfig struct {
 }
 
 func Load() (*Config, error) {
-	jwtExpiresIn, _ := time.ParseDuration(getString("JWT_EXPIRES_IN", "24h"))
-	refreshTokenExpires, _ := time.ParseDuration(getString("REFRESH_TOKEN_EXPIRES_IN", "720h"))
-	maxUploadSize := getInt("MAX_UPLOAD_SIZE", 10_485_760)
+	jwtExpiresIn, _ := time.ParseDuration(GetString("JWT_EXPIRES_IN", "24h"))
+	refreshTokenExpires, _ := time.ParseDuration(GetString("REFRESH_TOKEN_EXPIRES_IN", "720h"))
+	maxUploadSize := GetInt("MAX_UPLOAD_SIZE", 10_485_760)
 
 	return &Config{
 		Server: ServerConfig{
-			Port:    getString("DB_PORT", "8080"),
-			GinMode: getString("GIN_MODE", "debug"),
+			Port:    GetString("DB_PORT", "8080"),
+			GinMode: GetString("GIN_MODE", "debug"),
 		},
 		Database: DatabaseConfig{
-			Host:     getString("DB_HOST", "localhost"),
-			Port:     getString("DB_PORT", "5432"),
-			User:     getString("DB_USER", "postgres"),
-			Password: getString("DB_PASSWORD", "postgres"),
-			Name:     getString("DB_NAME", "crzx_ecommerce"),
-			SSLMode:  getString("DB_SSLMODE", "disable"),
+			Host:     GetString("DB_HOST", "localhost"),
+			Port:     GetString("DB_PORT", "5432"),
+			User:     GetString("DB_USER", "postgres"),
+			Password: GetString("DB_PASSWORD", "postgres"),
+			Name:     GetString("DB_NAME", "crzx-eccomerce"),
+			SSLMode:  GetString("DB_SSLMODE", "disable"),
 		},
 		JWT: JWTConfig{
-			Secret:              getString("JWT_SECRET", "tour-secret-key"),
+			Secret:              GetString("JWT_SECRET", "tour-secret-key"),
 			ExpiresIn:           jwtExpiresIn,
 			RefreshTokenExpires: refreshTokenExpires,
 		},
 		AWS: AWSConfig{
-			Region:          getString("AWS_REGION", "us-east-1"),
-			AccessKeyID:     getString("AWS_ACCESS_KEY_ID", ""),
-			SecretAccessKey: getString("AWS_SECRET_ACCESS_KEY", ""),
-			S3Bucket:        getString("AWS_S3_BUCKET", ""),
-			S3Endpoint:      getString("AWS_S3_ENDPOINT", ""),
+			Region:          GetString("AWS_REGION", "us-east-1"),
+			AccessKeyID:     GetString("AWS_ACCESS_KEY_ID", ""),
+			SecretAccessKey: GetString("AWS_SECRET_ACCESS_KEY", ""),
+			S3Bucket:        GetString("AWS_S3_BUCKET", ""),
+			S3Endpoint:      GetString("AWS_S3_ENDPOINT", ""),
 		},
 		Upload: UploadConfig{
-			Path:        getString("UPLOAD_PATH", "./uploads"),
+			Path:        GetString("UPLOAD_PATH", "./uploads"),
 			MaxFileSize: maxUploadSize,
 		},
 	}, nil
 }
 
-func getString(key, fallback string) string {
+func GetString(key, fallback string) string {
 	val, ok := os.LookupEnv(key)
 	if !ok {
 		return fallback
@@ -93,7 +93,7 @@ func getString(key, fallback string) string {
 	return val
 }
 
-func getInt(key string, fallback int64) int64 {
+func GetInt(key string, fallback int64) int64 {
 	val, ok := os.LookupEnv(key)
 	if !ok {
 		return fallback
@@ -107,7 +107,7 @@ func getInt(key string, fallback int64) int64 {
 	return valAsInt
 }
 
-func getBool(key string, fallback bool) bool {
+func GetBool(key string, fallback bool) bool {
 	val, ok := os.LookupEnv(key)
 	if !ok {
 		return fallback
