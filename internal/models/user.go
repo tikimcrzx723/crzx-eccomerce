@@ -23,7 +23,6 @@ type User struct {
 	RefreshTokens []RefreshToken `json:"-"`
 	Orders        []Order        `json:"-"`
 	Cart          Cart           `json:"-"`
-	Banner        Banner         `json:"-"`
 }
 
 type UserRole string
