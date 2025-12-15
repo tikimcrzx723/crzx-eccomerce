@@ -54,7 +54,7 @@ func Load() (*Config, error) {
 
 	return &Config{
 		Server: ServerConfig{
-			Port:    GetString("DB_PORT", "8080"),
+			Port:    GetString("APP_PORT", "8080"),
 			GinMode: GetString("GIN_MODE", "debug"),
 		},
 		Database: DatabaseConfig{
