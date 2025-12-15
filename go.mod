@@ -2,7 +2,10 @@ module github.com/tikimcrzx723/crzx-eccomerce
 
 go 1.25.1
 
-require github.com/rs/zerolog v1.34.0
+require (
+	github.com/golang-jwt/jwt/v5 v5.3.0
+	github.com/rs/zerolog v1.34.0
+)
 
 require (
 	github.com/bytedance/sonic v1.14.0 // indirect
@@ -29,7 +32,6 @@ require (
 	golang.org/x/arch v0.20.0 // indirect
 	golang.org/x/mod v0.31.0 // indirect
 	golang.org/x/net v0.48.0 // indirect
-	golang.org/x/telemetry v0.0.0-20251203150158-8fff8a5912fc // indirect
 	golang.org/x/tools v0.40.0 // indirect
 	google.golang.org/protobuf v1.36.9 // indirect
 )
