@@ -22,11 +22,11 @@ linters-settings:
     check-type-assertions: true
   gocritic:
     enabled-tags:
-     - diagnostic
-     - experimental
-     - opinionated
-     - performance
-     - style
+      - diagnostic
+      - experimental
+      - opinionated
+      - performance
+      - style
   revive:
     rules:
       - name: exported

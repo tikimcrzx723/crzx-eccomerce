@@ -9,6 +9,7 @@ help:
 	@echo "  run            - Run the application"
 	@echo "  dev            - Run the application in development mode"
 	@echo "  lint           - Run linters on the codebase"
+	@echo "  format         - Format the codebase"
 	@echo "  migrate-up     - Apply database migrations"
 	@echo "  migrate-down   - Rollback database migrations"
 
@@ -23,6 +24,10 @@ dev:
 
 lint:
 	golangci-lint run ./...
+
+format:
+	@gofmt -s -w .
+	@goimports -w .
 
 migrate-up:
 	@migrate -path=$(MIGRATIONS_PATH) -database=$(DB_ADDR) up

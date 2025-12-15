@@ -41,7 +41,7 @@ func main() {
 	}()
 	gin.SetMode(cfg.Server.GinMode)
 
-	srv := server.New(cfg, db, log)
+	srv := server.New(cfg, db, &log)
 	routes := srv.SetupRoutes()
 
 	httpServer := &http.Server{
@@ -68,6 +68,7 @@ func main() {
 
 	if err := httpServer.Shutdown(ctx); err != nil {
 		log.Fatal().Err(err).Msg("server forced to shutdown")
+		return
 	}
 
 	log.Info().Msg("shutting dow database")
