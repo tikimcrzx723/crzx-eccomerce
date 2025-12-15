@@ -58,15 +58,15 @@ func BadRequestResponse(c *gin.Context, message string, err error) {
 	ErrorResponse(c, http.StatusBadRequest, message, err)
 }
 
-func NotFoundResponse(c *gin.Context, message string, err error) {
+func NotFoundResponse(c *gin.Context, message string) {
 	ErrorResponse(c, http.StatusNotFound, message, nil)
 }
 
-func ForbiddenResponse(c *gin.Context, message string, err error) {
+func ForbiddenResponse(c *gin.Context, message string) {
 	ErrorResponse(c, http.StatusForbidden, message, nil)
 }
 
-func UnauthorizedResponse(c *gin.Context, message string, err error) {
+func UnauthorizedResponse(c *gin.Context, message string) {
 	ErrorResponse(c, http.StatusUnauthorized, message, nil)
 }
 
