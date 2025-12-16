@@ -1,6 +1,8 @@
 package server
 
 import (
+	"fmt"
+
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/dto"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/services"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/utils"
@@ -45,13 +47,14 @@ func (s *Server) login(c *gin.Context) {
 func (s *Server) refreshToken(c *gin.Context) {
 	var req dto.RefreshTokenRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		utils.BadRequestResponse(c, "Invalid rerquest data", err)
+		utils.BadRequestResponse(c, "Invalid request data", err)
 		return
 	}
 
 	authService := services.NewAuthService(s.db, s.config)
 	response, err := authService.RefreshToken(&req)
 	if err != nil {
+		fmt.Println(err)
 		utils.UnauthorizedResponse(c, "Token refresh failed")
 		return
 	}

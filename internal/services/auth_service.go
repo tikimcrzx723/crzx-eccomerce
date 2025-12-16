@@ -52,7 +52,7 @@ func (s *AuthService) Register(req *dto.RegisterRequest) (*dto.AuthResponse, err
 	}
 
 	// Create cart
-	cart := models.Cart{}
+	cart := models.Cart{UserID: user.ID}
 	if err := s.db.Create(&cart).Error; err != nil {
 		fmt.Println("Failed to create cart:", err)
 	}
@@ -80,7 +80,7 @@ func (s *AuthService) RefreshToken(req *dto.RefreshTokenRequest) (*dto.AuthRespo
 	}
 
 	var refreshToken models.RefreshToken
-	if err := s.db.Where("token = ? AND expires_at = ?", req.RefreshToken, time.Now()).First(&refreshToken).Error; err != nil {
+	if err := s.db.Where("token = ? AND expires_at > ?", req.RefreshToken, time.Now()).First(&refreshToken).Error; err != nil {
 		return nil, errors.New("refresh token not found or expired")
 	}
 
@@ -88,8 +88,6 @@ func (s *AuthService) RefreshToken(req *dto.RefreshTokenRequest) (*dto.AuthRespo
 	if err := s.db.First(&user, claims.UserID).Error; err != nil {
 		return nil, errors.New("user not found")
 	}
-
-	s.db.Delete(&refreshToken)
 
 	return s.generateAuthResponse(&user)
 }

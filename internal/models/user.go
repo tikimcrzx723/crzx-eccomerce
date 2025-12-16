@@ -38,7 +38,7 @@ type RefreshToken struct {
 	Token     string         `json:"token" gorm:"uniqueIndex;not null"`
 	ExpiresAt time.Time      `json:"expires_at" gorm:"not null"`
 	CreatedAt time.Time      `json:"created_at"`
-	DelatedAt gorm.DeletedAt `json:"-" gorm:"index"`
+	DeletedAt gorm.DeletedAt `json:"-" gorm:"index"`
 
 	// Relationships
 	User User `json:"-"`
