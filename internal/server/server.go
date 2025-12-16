@@ -49,13 +49,36 @@ func (s *Server) SetupRoutes() *gin.Engine {
 		protected := api.Group("/")
 		protected.Use(s.authMiddleware())
 		{
+			// User routes
 			users := protected.Group("/users")
 			{
 				userRoutes := users
 				userRoutes.GET("/profile", s.getProfile)
 				userRoutes.PUT("/profile", s.updateProfile)
 			}
+
+			// Category routes
+			categories := protected.Group("/categories")
+			{
+				categoryRoute := categories
+				categoryRoute.POST("/", s.adminMiddleware(), s.createCategory)
+				categoryRoute.PUT("/:id", s.adminMiddleware(), s.updateCategory)
+				categoryRoute.DELETE("/:id", s.adminMiddleware(), s.deleteCategory)
+			}
+
+			// Product routes
+			products := protected.Group("/products")
+			{
+				productRoute := products
+				productRoute.POST("/", s.adminMiddleware(), s.createProduct)
+				productRoute.PUT("/:id", s.adminMiddleware(), s.updateProduct)
+				productRoute.DELETE("/:id", s.adminMiddleware(), s.deleteProduct)
+			}
 		}
+
+		api.GET("/categories", s.getCategories)
+		api.GET("/products", s.getProducts)
+		api.GET("/products/:id", s.getProduct)
 	}
 
 	return router

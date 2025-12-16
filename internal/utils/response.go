@@ -73,3 +73,14 @@ func UnauthorizedResponse(c *gin.Context, message string) {
 func InternalServerErrorResponse(c *gin.Context, message string, err error) {
 	ErrorResponse(c, http.StatusInternalServerError, message, err)
 }
+
+func PaginatedSuccessResponse(c *gin.Context, message string, data any, meta PaginationMeta) {
+	c.JSON(http.StatusOK, PaginatedResponse{
+		Response: Response{
+			Success: true,
+			Message: message,
+			Data:    data,
+		},
+		Meta: meta,
+	})
+}
