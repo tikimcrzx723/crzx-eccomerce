@@ -6,21 +6,35 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/config"
+	"github.com/tikimcrzx723/crzx-eccomerce/internal/services"
 
 	"gorm.io/gorm"
 )
 
 type Server struct {
-	config *config.Config
-	db     *gorm.DB
-	logger *zerolog.Logger
+	config         *config.Config
+	db             *gorm.DB
+	logger         *zerolog.Logger
+	authService    *services.AuthService
+	productService *services.ProductService
+	userService    *services.UserService
 }
 
-func New(config *config.Config, db *gorm.DB, logger *zerolog.Logger) *Server {
+func New(
+	config *config.Config,
+	db *gorm.DB,
+	logger *zerolog.Logger,
+	authServie *services.AuthService,
+	productService *services.ProductService,
+	userService *services.UserService,
+) *Server {
 	return &Server{
-		config: config,
-		db:     db,
-		logger: logger,
+		config:         config,
+		db:             db,
+		logger:         logger,
+		authService:    authServie,
+		productService: productService,
+		userService:    userService,
 	}
 }
 

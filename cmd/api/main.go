@@ -14,6 +14,7 @@ import (
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/database"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/logger"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/server"
+	"github.com/tikimcrzx723/crzx-eccomerce/internal/services"
 
 	"github.com/gin-gonic/gin"
 )
@@ -41,7 +42,11 @@ func main() {
 	}()
 	gin.SetMode(cfg.Server.GinMode)
 
-	srv := server.New(cfg, db, &log)
+	authService := services.NewAuthService(db, cfg)
+	productServie := services.NewProductService(db)
+	userService := services.NewUserService(db)
+
+	srv := server.New(cfg, db, &log, authService, productServie, userService)
 	routes := srv.SetupRoutes()
 
 	httpServer := &http.Server{
