@@ -38,11 +38,23 @@ func (s *Server) SetupRoutes() *gin.Engine {
 	api := router.Group("/api/v1")
 	{
 		auth := api.Group("/auth")
-		{ //nolint:gocritic // I need for redability
-			auth.POST("/register", s.register)
-			auth.POST("/login", s.login)
-			auth.POST("/refresh", s.refreshToken)
-			auth.POST("/logout", s.logout)
+		{
+			authRoutes := auth
+			authRoutes.POST("/register", s.register)
+			authRoutes.POST("/login", s.login)
+			authRoutes.POST("/refresh", s.refreshToken)
+			authRoutes.POST("/logout", s.logout)
+		}
+
+		protected := api.Group("/")
+		protected.Use(s.authMiddleware())
+		{
+			users := protected.Group("/users")
+			{
+				userRoutes := users
+				userRoutes.GET("/profile", s.getProfile)
+				userRoutes.PUT("/profile", s.updateProfile)
+			}
 		}
 	}
 
