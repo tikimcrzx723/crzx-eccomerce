@@ -12,6 +12,7 @@ import (
 
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/config"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/database"
+	"github.com/tikimcrzx723/crzx-eccomerce/internal/interfaces"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/logger"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/providers"
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/server"
@@ -46,7 +47,14 @@ func main() {
 	authService := services.NewAuthService(db, cfg)
 	productServie := services.NewProductService(db)
 	userService := services.NewUserService(db)
-	uploadService := services.NewUploadService(providers.NewLocalUploadProvider(cfg.Upload.Path))
+
+	var uploaderProvider interfaces.UploadProvider
+	if cfg.Upload.UploadProvider == "s3" {
+		uploaderProvider = providers.NewS3Provider(cfg)
+	} else {
+		uploaderProvider = providers.NewLocalUploadProvider(cfg.Upload.Path)
+	}
+	uploadService := services.NewUploadService(uploaderProvider)
 
 	srv := server.New(cfg, db, &log, authService, productServie, userService, uploadService)
 	routes := srv.SetupRoutes()

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"mime/multipart"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/interfaces"
+	"github.com/tikimcrzx723/crzx-eccomerce/internal/utils"
 )
 
 type UploadService struct {
@@ -20,21 +20,10 @@ func NewUploadService(provider interfaces.UploadProvider) *UploadService {
 
 func (s *UploadService) UploadProductImage(productID uint, file *multipart.FileHeader) (string, error) {
 	ext := strings.ToLower(filepath.Ext(file.Filename))
-	if !isValidImageExt(ext) {
+	if !utils.IsValidImageExt(ext) {
 		return "", fmt.Errorf("invalid file type: %s", ext)
 	}
 
-	path := fmt.Sprintf("products/%d/%s", productID, file.Filename)
+	path := fmt.Sprintf("products/%d", productID)
 	return s.provider.UploadFile(file, path)
-}
-
-func isValidImageExt(ext string) bool {
-	validExts := []string{".jpg", ".jpeg", ".png", ".gif", ".webp"}
-	return slices.Contains(validExts, ext)
-	// for _, validExt := range validExts {
-	// 	if ext == validExt {
-	// 		return true
-	// 	}
-	// }
-	// return false
 }

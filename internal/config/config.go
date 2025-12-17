@@ -43,8 +43,9 @@ type AWSConfig struct {
 }
 
 type UploadConfig struct {
-	Path        string
-	MaxFileSize int64
+	Path           string
+	MaxFileSize    int64
+	UploadProvider string
 }
 
 func Load() (*Config, error) {
@@ -78,8 +79,9 @@ func Load() (*Config, error) {
 			S3Endpoint:      GetString("AWS_S3_ENDPOINT", ""),
 		},
 		Upload: UploadConfig{
-			Path:        GetString("UPLOAD_PATH", "./uploads"),
-			MaxFileSize: maxUploadSize,
+			Path:           GetString("UPLOAD_PATH", "./uploads"),
+			MaxFileSize:    maxUploadSize,
+			UploadProvider: GetString("UPLOAD_PROVIDER", "s3"),
 		},
 	}, nil
 }
