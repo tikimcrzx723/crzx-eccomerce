@@ -9,6 +9,11 @@ import (
 	"github.com/tikimcrzx723/crzx-eccomerce/internal/services"
 
 	"gorm.io/gorm"
+
+	_ "github.com/tikimcrzx723/crzx-eccomerce/docs"
+
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 type Server struct {
@@ -57,6 +62,11 @@ func (s *Server) SetupRoutes() *gin.Engine {
 
 	// Add routes
 	router.GET("/health", s.healthCheck)
+
+	// Add documentation routes
+	router.GET("/docs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+	router.StaticFile("/api-docs", "./docs/rapidoc.html")
 
 	api := router.Group("/api/v1")
 	{

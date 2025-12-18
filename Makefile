@@ -29,6 +29,10 @@ format:
 	@gofmt -s -w .
 	@goimports -w .
 
+docs-generate:
+	mkdir -p docs
+	swag init -g cmd/api/main.go -o docs --parseDependency --parseInternal --exclude .git,.envrc,docs,db,scripts
+
 migrate-up:
 	@migrate -path=$(MIGRATIONS_PATH) -database=$(DB_ADDR) up
 

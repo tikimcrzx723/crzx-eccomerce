@@ -21,6 +21,26 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// @title Crzx-Eccommerce API
+// @version 1.0
+// @description A modern e-ccomerce API build with Go, Gin and Gorm
+// @termsOfService http://swagger.io/term/
+
+// @contact.name Eutiquio Javier Ortega Flores
+// @contact.url http://linkind.com/tikimcrzx
+// @contact.email no-email@dev.com
+
+// @license.name Apache 2.0
+// @license.url http://www.apache.org/license/LICENSE=2.0.html
+
+// @host localhost:8080
+// @BaseApi /api
+// @schemas http https
+
+// @securityDefinitions.apiKey BearerAuth
+// @in header
+// @name Authorization
+// @description Type "Bearer" followed by a space and JWT token.
 func main() {
 	log := logger.New()
 	cfg, err := config.Load()

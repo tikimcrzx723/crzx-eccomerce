@@ -34,57 +34,57 @@ func (s *OrderService) CreateOrder(userID uint) (*dto.OrderResponse, error) {
 			return errors.New("cart is empty")
 		}
 
-	// Calculate total and validate stock
-	var totalAmount float64
-	orderItems := make([]models.OrderItem, 0, len(cart.CartItems))
-	for i := range cart.CartItems {
-		cartItem := &cart.CartItems[i]
+		// Calculate total and validate stock
+		var totalAmount float64
+		orderItems := make([]models.OrderItem, 0, len(cart.CartItems))
+		for i := range cart.CartItems {
+			cartItem := &cart.CartItems[i]
 
-		if cartItem.Product.Stock < cartItem.Quantity {
-			return fmt.Errorf("insufficient stock for product: %s", cartItem.Product.Name)
+			if cartItem.Product.Stock < cartItem.Quantity {
+				return fmt.Errorf("insufficient stock for product: %s", cartItem.Product.Name)
+			}
+
+			itemTotal := float64(cartItem.Quantity) * cartItem.Product.Price
+			totalAmount += itemTotal
+
+			orderItems = append(orderItems, models.OrderItem{
+				ProductID: cartItem.ProductID,
+				Quantity:  cartItem.Quantity,
+				Price:     cartItem.Product.Price,
+			})
+
+			cartItem.Product.Stock -= cartItem.Quantity
+			if err := tx.Save(&cartItem.Product).Error; err != nil {
+				return err
+			}
 		}
 
-		itemTotal := float64(cartItem.Quantity) * cartItem.Product.Price
-		totalAmount += itemTotal
+		// Create a single order once stock was updated
+		order := models.Order{
+			UserID:      userID,
+			Status:      models.OrderStatusPending,
+			TotalAmount: totalAmount,
+			OrderItems:  orderItems,
+		}
 
-		orderItems = append(orderItems, models.OrderItem{
-			ProductID: cartItem.ProductID,
-			Quantity:  cartItem.Quantity,
-			Price:     cartItem.Product.Price,
-		})
-
-		cartItem.Product.Stock -= cartItem.Quantity
-		if err := tx.Save(&cartItem.Product).Error; err != nil {
+		if err := tx.Create(&order).Error; err != nil {
 			return err
 		}
-	}
 
-	// Create a single order once stock was updated
-	order := models.Order{
-		UserID:      userID,
-		Status:      models.OrderStatusPending,
-		TotalAmount: totalAmount,
-		OrderItems:  orderItems,
-	}
+		// Clear cart
+		if err := tx.Unscoped().Where("cart_id = ?", cart.ID).Delete(&models.CartItem{}).Error; err != nil {
+			return err
+		}
 
-	if err := tx.Create(&order).Error; err != nil {
-		return err
-	}
+		response, err := s.getOrderResponse(tx, order.ID)
+		if err != nil {
+			return err
+		}
 
-	// Clear cart
-	if err := tx.Unscoped().Where("cart_id = ?", cart.ID).Delete(&models.CartItem{}).Error; err != nil {
-		return err
-	}
+		orderResponse = response
 
-	response, err := s.getOrderResponse(tx, order.ID)
-	if err != nil {
-		return err
-	}
-
-	orderResponse = response
-
-	return nil // Transaction successful
-})
+		return nil // Transaction successful
+	})
 
 	if err != nil {
 		return nil, err
