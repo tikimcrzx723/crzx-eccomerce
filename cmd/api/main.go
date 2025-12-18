@@ -48,6 +48,7 @@ func main() {
 	productServie := services.NewProductService(db)
 	userService := services.NewUserService(db)
 	cartService := services.NewCartService(db)
+	orderService := services.NewOrderService(db)
 
 	var uploaderProvider interfaces.UploadProvider
 	if cfg.Upload.UploadProvider == "s3" {
@@ -66,6 +67,7 @@ func main() {
 		userService,
 		uploadService,
 		cartService,
+		orderService,
 	)
 	routes := srv.SetupRoutes()
 

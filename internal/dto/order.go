@@ -33,8 +33,8 @@ type OrderResponse struct {
 }
 
 type OrderItemResponse struct {
-	ID        uint    `json:"id"`
-	ProductID uint    `json:"product_id"`
-	Quantity  int     `json:"quantity"`
-	Price     float64 `json:"price"`
+	ID       uint            `json:"id"`
+	Product  ProductResponse `json:"product"`
+	Quantity int             `json:"quantity"`
+	Price    float64         `json:"price"`
 }
