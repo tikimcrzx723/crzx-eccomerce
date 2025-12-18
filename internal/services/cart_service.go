@@ -12,6 +12,7 @@ type CartService struct {
 	db *gorm.DB
 }
 
+// NewCartService creates the cart service type
 func NewCartService(db *gorm.DB) *CartService {
 	return &CartService{db: db}
 }

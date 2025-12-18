@@ -18,6 +18,7 @@ type AuthService struct {
 	config *config.Config
 }
 
+// NewAuthService creates the auth service type
 func NewAuthService(db *gorm.DB, config *config.Config) *AuthService {
 	return &AuthService{
 		db:     db,

@@ -14,6 +14,7 @@ type UploadService struct {
 	provider interfaces.UploadProvider
 }
 
+// NewUploadService creates the upload service type
 func NewUploadService(provider interfaces.UploadProvider) *UploadService {
 	return &UploadService{provider: provider}
 }

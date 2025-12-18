@@ -11,6 +11,7 @@ type UserService struct {
 	db *gorm.DB
 }
 
+// NewUserService creates the user service type
 func NewUserService(db *gorm.DB) *UserService {
 	return &UserService{db: db}
 }

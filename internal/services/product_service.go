@@ -11,6 +11,7 @@ type ProductService struct {
 	db *gorm.DB
 }
 
+// NewProductService creates the product service type
 func NewProductService(db *gorm.DB) *ProductService {
 	return &ProductService{db: db}
 }
