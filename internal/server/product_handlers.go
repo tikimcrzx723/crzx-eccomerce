@@ -189,6 +189,18 @@ func (s *Server) getProduct(c *gin.Context) {
 	utils.SuccessResponse(c, "Product retrived successfully", product)
 }
 
+func (s *Server) getProductBySku(c *gin.Context) {
+	sku := c.Param("sku")
+
+	product, err := s.productService.GetProductBySKU(sku)
+	if err != nil {
+		utils.NotFoundResponse(c, "Product not found")
+		return
+	}
+
+	utils.SuccessResponse(c, "Product retrived successfully", product)
+}
+
 // @Summary Update a product
 // @Description Update an existing product (Admin only)
 // @Tags Products

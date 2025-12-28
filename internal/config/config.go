@@ -40,6 +40,7 @@ type AWSConfig struct {
 	SecretAccessKey string
 	S3Bucket        string
 	S3Endpoint      string
+	EventQueueName  string
 }
 
 type UploadConfig struct {
@@ -77,6 +78,7 @@ func Load() (*Config, error) {
 			SecretAccessKey: GetString("AWS_SECRET_ACCESS_KEY", ""),
 			S3Bucket:        GetString("AWS_S3_BUCKET", ""),
 			S3Endpoint:      GetString("AWS_S3_ENDPOINT", ""),
+			EventQueueName:  GetString("AWS_EVENT_QUEUE_NAME", ""),
 		},
 		Upload: UploadConfig{
 			Path:           GetString("UPLOAD_PATH", "./uploads"),

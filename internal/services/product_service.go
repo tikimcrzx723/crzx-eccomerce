@@ -146,6 +146,16 @@ func (s *ProductService) GetProduct(id uint) (*dto.ProductResponse, error) {
 	return &response, nil
 }
 
+func (s *ProductService) GetProductBySKU(sku string) (*dto.ProductResponse, error) {
+	var product models.Product
+	if err := s.db.Preload("Category").Preload("Images").Where("sku = ?", sku).First(&product).Error; err != nil {
+		return nil, err
+	}
+
+	response := s.convertToProductResponse(&product)
+	return &response, nil
+}
+
 func (s *ProductService) UpdateProduct(id uint, req *dto.UpdateProductRequest) (*dto.ProductResponse, error) {
 	var product models.Product
 	if err := s.db.First(&product, id).Error; err != nil {
@@ -191,7 +201,7 @@ func (s *ProductService) convertToProductResponse(product *models.Product) dto.P
 	for i := range product.Images {
 		images[i] = dto.ProductImageResponse{
 			ID:        product.Images[i].ID,
-			URL:       product.Images[i].URL,
+			URL:       "https://alejandrinas.sfo3.cdn.digitaloceanspaces.com/alejandrinas/" + product.Images[i].URL,
 			AltText:   product.Images[i].AltText,
 			IsPrimary: product.Images[i].IsPrimary,
 		}

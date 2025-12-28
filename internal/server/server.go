@@ -130,6 +130,7 @@ func (s *Server) SetupRoutes() *gin.Engine {
 		api.GET("/categories", s.getCategories)
 		api.GET("/products", s.getProducts)
 		api.GET("/products/:id", s.getProduct)
+		api.GET("/products/sku/:sku", s.getProductBySku)
 	}
 
 	return router
